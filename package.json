@@ -1,23 +1,23 @@
 {
   "dependencies": {
-    "@progress/kendo-data-query": "latest",
-    "@progress/kendo-drawing": "latest",
-    "@progress/kendo-licensing": "latest",
-    "@progress/kendo-react-animation": "latest",
-    "@progress/kendo-react-buttons": "latest",
-    "@progress/kendo-react-data-tools": "latest",
-    "@progress/kendo-react-dateinputs": "latest",
-    "@progress/kendo-react-dropdowns": "latest",
-    "@progress/kendo-react-excel-export": "latest",
-    "@progress/kendo-react-form": "latest",
-    "@progress/kendo-react-grid": "latest",
-    "@progress/kendo-react-inputs": "latest",
-    "@progress/kendo-react-intl": "latest",
-    "@progress/kendo-react-pdf": "latest",
-    "@progress/kendo-react-popup": "latest",
-    "@progress/kendo-react-progressbars": "latest",
-    "@progress/kendo-react-treeview": "latest",
-    "@progress/kendo-svg-icons": "latest",
+    "@progress/kendo-data-query": "^1.7.4",
+    "@progress/kendo-drawing": "^1.25.2",
+    "@progress/kendo-licensing": "^1.11.2",
+    "@progress/kendo-react-animation": "^15.0.0",
+    "@progress/kendo-react-buttons": "^15.0.0",
+    "@progress/kendo-react-data-tools": "^15.0.0",
+    "@progress/kendo-react-dateinputs": "^15.0.0",
+    "@progress/kendo-react-dropdowns": "^15.0.0",
+    "@progress/kendo-react-excel-export": "^15.0.0",
+    "@progress/kendo-react-form": "^15.0.0",
+    "@progress/kendo-react-grid": "^15.0.0",
+    "@progress/kendo-react-inputs": "^15.0.0",
+    "@progress/kendo-react-intl": "^15.0.0",
+    "@progress/kendo-react-pdf": "^15.0.0",
+    "@progress/kendo-react-popup": "^15.0.0",
+    "@progress/kendo-react-progressbars": "^15.0.0",
+    "@progress/kendo-react-treeview": "^15.0.0",
+    "@progress/kendo-svg-icons": "^5.1.0",
     "cldr-core": "^41.0.0",
     "cldr-dates-full": "^41.0.0",
     "cldr-numbers-full": "^41.0.0",
@@ -29,12 +29,24 @@
   "name": "23wd8z",
   "version": "0.0.0",
   "devDependencies": {
-    "react-scripts": "1.0.0"
+    "react-scripts": "5.0.1"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test --env=jsdom",
     "eject": "react-scripts eject"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
   }
 }

@@ -21,24 +21,43 @@ import orders from './orders.json';
 const DATE_FORMAT = 'yyyy-mm-dd hh:mm:ss.SSS';
 const intl = new IntlService('en');
 orders.forEach(o => {
-  o.orderDate = intl.parseDate(o.orderDate ? o.orderDate : '20/20/2020', DATE_FORMAT);
-  o.shippedDate = intl.parseDate(o.shippedDate ? o.shippedDate.toString() : "20/20/2020", DATE_FORMAT);
+  try {
+    o.orderDate = o.orderDate
+      ? intl.parseDate(o.orderDate, DATE_FORMAT)
+      : null;
+  } catch (e) {
+    console.error(`Failed to parse orderDate for order ${o.orderID}:`, e);
+    o.orderDate = null;
+  }
+  try {
+    o.shippedDate = o.shippedDate
+      ? intl.parseDate(o.shippedDate.toString(), DATE_FORMAT)
+      : null;
+  } catch (e) {
+    console.error(`Failed to parse shippedDate for order ${o.orderID}:`, e);
+    o.shippedDate = null;
+  }
 });
 const DetailComponent = props => {
   const dataItem = props.dataItem;
+  if (!dataItem) {
+    console.error('DetailComponent received no dataItem');
+    return null;
+  }
+  const address = dataItem.shipAddress || {};
   return <div>
             <section style={{
       width: "200px",
       float: "left"
     }}>
-              <p><strong>Street:</strong> {dataItem.shipAddress.street}</p>
-              <p><strong>City:</strong> {dataItem.shipAddress.city}</p>
-              <p><strong>Country:</strong> {dataItem.shipAddress.country}</p>
-              <p><strong>Postal Code:</strong> {dataItem.shipAddress.postalCode}</p>
+              <p><strong>Street:</strong> {address.street || 'N/A'}</p>
+              <p><strong>City:</strong> {address.city || 'N/A'}</p>
+              <p><strong>Country:</strong> {address.country || 'N/A'}</p>
+              <p><strong>Postal Code:</strong> {address.postalCode || 'N/A'}</p>
             </section>
             <Grid style={{
       width: "500px"
-    }} data={dataItem.details} />
+    }} data={dataItem.details || []} />
           </div>;
 };
 const App = () => {
@@ -76,10 +95,18 @@ const App = () => {
   };
   let _pdfExport;
   const exportExcel = () => {
+    if (!_export) {
+      console.error('Excel export component is not available');
+      return;
+    }
     _export.save();
   };
   let _export;
   const exportPDF = () => {
+    if (!_pdfExport) {
+      console.error('PDF export component is not available');
+      return;
+    }
     _pdfExport.save();
   };
   return <LocalizationProvider language={currentLocale.language}>
